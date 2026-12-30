@@ -79,7 +79,8 @@ ninja.data = [
     {%- endfor -%}
   {%- endif -%}
   {%- for collection in site.collections -%}
-    {%- if collection.label != 'posts' -%}
+    {%- comment -%} _projects write-ups are unlisted; featured repos are added below {%- endcomment -%}
+    {%- if collection.label != 'posts' and collection.label != 'projects' -%}
       {%- for item in collection.docs -%}
         {
           {%- if item.inline -%}
@@ -99,6 +100,17 @@ ninja.data = [
         },
       {%- endfor -%}
     {%- endif -%}
+  {%- endfor -%}
+  {%- for project in site.data.featured_projects -%}
+    {
+      id: "project-{{ project.title | slugify }}",
+      title: "{{ project.title | escape }}",
+      description: "{{ project.description | strip_newlines | escape }}",
+      section: "Projects",
+      handler: () => {
+        window.location.href = "{{ '/projects/' | relative_url }}#{{ project.slug }}";
+      },
+    },
   {%- endfor -%}
   {%- if site.socials_in_search -%}
     {%- for social in site.data.socials -%}

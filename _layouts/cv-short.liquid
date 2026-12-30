@@ -1,0 +1,118 @@
+---
+layout: default
+---
+{% assign cv = site.data.cv_short %}
+{% assign months = cv.chart.to | minus: cv.chart.from | plus: 1 | times: 12 %}
+
+<div class="post cv-page">
+  <header class="post-header">
+    <div class="section-head">
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% include trace.liquid %}
+    </div>
+    <div class="cv-intro">
+      <p>{{ cv.summary }}</p>
+      <a class="button button-solid" href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-download" aria-hidden="true"></i> Full CV (PDF)</a>
+    </div>
+  </header>
+
+  <section data-reveal>
+    <h2><i class="ti ti-briefcase" aria-hidden="true"></i>Work experience</h2>
+    <div class="gantt" style="--months: {{ months }}">
+      <div class="gantt-years" aria-hidden="true">
+        {% for year in (cv.chart.from..cv.chart.to) %}<span>{{ year }}</span>{% endfor %}
+      </div>
+      {% for item in cv.work %}
+        {% comment %} Lit months as "|36||37||38|", so any number of periods can share one row {% endcomment %}
+        {% assign lit = '' %}
+        {% assign total = 0 %}
+        {% for period in item.periods %}
+          {% assign start = period.start | split: '-' %}
+          {% assign end = period.end | split: '-' %}
+          {% assign start_month = start[1] | plus: 0 %}
+          {% assign end_month = end[1] | plus: 0 %}
+          {% assign first = start[0] | minus: cv.chart.from | times: 12 | plus: start_month %}
+          {% assign last = end[0] | minus: cv.chart.from | times: 12 | plus: end_month %}
+          {% assign total = last | minus: first | plus: 1 | plus: total %}
+          {% for month in (first..last) %}{% assign lit = lit | append: '|' | append: month | append: '|' %}{% endfor %}
+        {% endfor %}
+        <details class="gantt-row" {% if forloop.first %}open{% endif %}>
+          <summary>
+            <span class="gantt-name"><strong>{{ item.title }}</strong><span class="gantt-place">{{ item.place }}, {{ total }} months</span></span>
+            <span class="gantt-track" aria-hidden="true">
+              {% assign order = 0 %}
+              {% for month in (1..months) %}{% assign key = month | prepend: '|' | append: '|' %}<span{% if lit contains key %} class="on" style="--i: {{ order }}"{% assign order = order | plus: 1 %}{% endif %}></span>{% endfor %}
+            </span>
+            <i class="ti ti-chevron-down gantt-toggle" aria-hidden="true"></i>
+          </summary>
+          <p>
+            <span class="gantt-dates">{% for period in item.periods %}{{ period.start | append: '-01' | date: '%b %Y' }} – {{ period.end | append: '-01' | date: '%b %Y' }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
+            {{ item.detail }}
+          </p>
+        </details>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section data-reveal>
+    <h2><i class="ti ti-school" aria-hidden="true"></i>Education</h2>
+    <ul class="pads cv-education">
+      {% for item in cv.education %}
+        <li>
+          <strong>{{ item.title }}</strong>
+          <span class="gantt-place">{{ item.place }}, {{ item.dates }}</span>
+          {{ item.detail }}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section data-reveal>
+    <h2><i class="ti ti-trophy" aria-hidden="true"></i>Highlights</h2>
+    <ul class="cv-highlights">
+      {% for item in cv.highlights %}
+        <li>
+          {% if item.project %}
+            <a href="{{ '/projects/' | relative_url }}#{{ item.project }}">
+          {% elsif item.page %}
+            <a href="{{ item.page | relative_url }}">
+          {% else %}
+            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+          {% endif %}
+            <h3>{{ item.title }}</h3>
+            <div>
+              <p>{{ item.achieved }}</p>
+              <ul class="chips">
+                {% for skill in item.skills %}<li>{{ skill }}</li>{% endfor %}
+              </ul>
+            </div>
+            <i class="ti ti-arrow-{% if item.url %}up-right{% else %}right{% endif %}" aria-hidden="true"></i>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section data-reveal>
+    <h2><i class="ti ti-tools" aria-hidden="true"></i>Skills</h2>
+    <dl class="cv-skills">
+      {% for skill in cv.skills %}
+        <div>
+          <dt>
+            <span class="bars" role="img" aria-label="{{ skill.label }}" title="{{ skill.label }}">{% for bar in (1..5) %}<span{% if bar <= skill.level %} class="on"{% endif %}></span>{% endfor %}</span>
+            {{ skill.name }}
+          </dt>
+          <dd>
+            <ul class="chips">
+              {% for item in skill.items %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+          </dd>
+        </div>
+      {% endfor %}
+      <div>
+        <dt><i class="ti ti-language" aria-hidden="true"></i>Languages</dt>
+        <dd>{{ cv.languages }}</dd>
+      </div>
+    </dl>
+  </section>
+</div>

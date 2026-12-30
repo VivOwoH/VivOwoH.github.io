@@ -1,86 +1,124 @@
 ---
 layout: default
 ---
-<div class="post centered-layout">
-  {% if page.profile and page.profile.image %}
-    {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-    <div class="background-image" style="background-image: url('{{ profile_image_path | relative_url }}');"></div>
-  {% endif %}
-  
-  <article class="centered-content">
-    <header class="post-header">
-      <h1 class="post-title">
-        {% if site.title == 'blank' %}
-          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-          {{ site.last_name }}
-        {% else %}
-          {{ site.title }}
+<section class="hero">
+  <canvas class="signal-grid" data-signal-grid aria-hidden="true"></canvas>
+
+  <div class="hero-inner">
+    <h1 class="hero-name">
+      <span class="rise"><span>{{ site.first_name }}</span></span>
+      <span class="rise accent"><span>{{ site.middle_name }}</span></span>
+      <span class="rise"><span>{{ site.last_name }}</span></span>
+    </h1>
+    {% if page.subtitle %}<p class="hero-sub">{{ page.subtitle }}</p>{% endif %}
+  </div>
+
+  {% if page.social %}<div class="hero-social">{% include social.liquid %}</div>{% endif %}
+  <a class="hero-scroll" href="#about" aria-label="Scroll to about"><i class="ti ti-arrow-down"></i></a>
+</section>
+
+<div class="home">
+  <section id="about">
+    <div class="section-head" data-reveal>
+      <h2>About</h2>
+      {% include trace.liquid %}
+    </div>
+
+    <div class="about-grid">
+      {% if page.profile.image %}
+        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+        <div class="about-photo" data-reveal>
+          <span class="reticle" aria-hidden="true"></span>
+          {% include figure.liquid path=profile_image_path sizes='(min-width: 768px) 320px, 95vw' alt=page.profile.alt loading='lazy' %}
+        </div>
+      {% endif %}
+
+      <div class="about-text">
+        {% if page.interests %}
+          <ul class="chips chips-lg" data-reveal>
+            {% for interest in page.interests %}
+              <li><i class="ti ti-{{ interest.icon }}" aria-hidden="true"></i>{{ interest.name }}</li>
+            {% endfor %}
+          </ul>
         {% endif %}
-      </h1>
-      <p class="desc">{{ page.subtitle }}</p>
-    </header>
 
-    <div class="content-section">{{ content }}</div>
+        <div class="about-bio" data-reveal>{{ content }}</div>
 
-    <!-- Education -->
-    <section class="education-section">
-      <h2>Education</h2>
-      <div class="education-item">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <strong>Master of Philosophy (Engineering)</strong>
-          <span style="color: #828282;">2025 – present</span>
-        </div>
-        <div style="color: #828282;">The University of Sydney</div>
+        {% if page.experience %}
+          <h3 data-reveal><i class="ti ti-briefcase" aria-hidden="true"></i>Experience</h3>
+          {% include timeline.liquid items=page.experience %}
+        {% endif %}
+
+        {% if page.education %}
+          <h3 data-reveal><i class="ti ti-school" aria-hidden="true"></i>Education</h3>
+          {% include timeline.liquid items=page.education %}
+        {% endif %}
+
+        <a class="button" href="{{ '/cv/' | relative_url }}">View my CV <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
       </div>
-      <div class="education-item" style="margin-top: 1rem;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <strong>Bachelor of Engineering (Software), First Class Honors</strong>
-          <span style="color: #828282;">2021 – 2025</span>
+    </div>
+  </section>
+
+  {% if page.announcements and page.announcements.enabled %}
+    <section>
+      <div class="section-head" data-reveal>
+        <h2>News</h2>
+        {% include trace.liquid %}
+      </div>
+      {% include news.liquid limit=true %}
+    </section>
+  {% endif %}
+
+  <section id="projects">
+    <div class="section-head" data-reveal>
+      <h2>Projects</h2>
+      {% include trace.liquid %}
+    </div>
+    <div class="project-grid">
+      {% for project in site.data.featured_projects limit: 4 %}
+        {% include featured_project.liquid project=project %}
+      {% endfor %}
+    </div>
+    <div class="section-more">
+      <a class="button" href="{{ '/projects/' | relative_url }}">All projects <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  {% if page.latest_posts and page.latest_posts.enabled %}
+    <section>
+      <div class="section-head" data-reveal>
+        <h2>Latest posts</h2>
+        {% include trace.liquid %}
+      </div>
+      {% include latest_posts.liquid %}
+    </section>
+  {% endif %}
+
+  {% if page.selected_papers %}
+    <section>
+      <div class="section-head" data-reveal>
+        <h2>Publications</h2>
+        {% include trace.liquid %}
+      </div>
+      {% include selected_papers.liquid %}
+    </section>
+  {% endif %}
+
+  {% if page.social %}
+    <section id="contact">
+      <div class="section-head" data-reveal>
+        <h2>Contact</h2>
+        {% include trace.liquid %}
+      </div>
+      <div class="contact-card" data-reveal>
+        <canvas class="signal-grid" data-signal-grid="quiet" aria-hidden="true"></canvas>
+        <div class="contact-links">
+          <a class="button button-solid" href="mailto:{{ site.data.socials.email | encode_email }}"><i class="ti ti-mail" aria-hidden="true"></i> Email me</a>
+          <a class="button" href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}"><i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a class="button" href="https://github.com/{{ site.data.socials.github_username }}"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</a>
         </div>
-        <div style="color: #828282;">The University of Sydney</div>
+        {% if site.contact_note %}<p class="contact-phone"><i class="ti ti-phone" aria-hidden="true"></i> {{ site.contact_note }}</p>{% endif %}
       </div>
     </section>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <section class="news-section">
-        <h2>
-          <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-        </h2>
-        {% include news.liquid limit=true %}
-      </section>
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <section class="posts-section">
-        <h2>
-          <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-        </h2>
-        {% include latest_posts.liquid %}
-      </section>
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <section class="papers-section">
-        <h2>
-          <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Publications</a>
-        </h2>
-        {% include selected_papers.liquid %}
-      </section>
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+  {% endif %}
 </div>

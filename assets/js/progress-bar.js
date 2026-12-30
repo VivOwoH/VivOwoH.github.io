@@ -46,10 +46,7 @@ function getCurrentScrollPosition() {
 }
 
 function initializeProgressElement() {
-  let navbarHeight = $("#navbar").outerHeight(true);
-  $("body").css({ "padding-top": navbarHeight });
-  $("progress-container").css({ "padding-top": navbarHeight });
-  progressBar.css({ top: navbarHeight });
+  // The nav floats over the page, so the bar sits at the very top (see _sass/_signal.scss).
   progressBar.attr({
     max: getDistanceToScroll(),
     value: getCurrentScrollPosition(),

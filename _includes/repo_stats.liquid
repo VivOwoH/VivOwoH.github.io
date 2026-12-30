@@ -1,0 +1,7 @@
+<!-- Stars and forks stay hidden at zero. signal.js refreshes these from the GitHub API. -->
+{% assign stats = include.project.stats %}
+<ul class="repo-stats" data-repo="{{ include.project.repo }}">
+  <li data-stat="stars" title="Stars" {% if stats.stars == 0 %}hidden{% endif %}><i class="ti ti-star" aria-hidden="true"></i><span>{{ stats.stars }}</span><span class="sr-only"> stars</span></li>
+  <li data-stat="forks" title="Forks" {% if stats.forks == 0 %}hidden{% endif %}><i class="ti ti-git-fork" aria-hidden="true"></i><span>{{ stats.forks }}</span><span class="sr-only"> forks</span></li>
+  <li data-stat="updated"><i class="ti ti-history" aria-hidden="true"></i>Updated <span>{{ stats.updated | date: '%b %Y' }}</span></li>
+</ul>

@@ -2,64 +2,32 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: A collection of projects that aren't repo-ready — yet (or ever, for various reasons).
+description: Wireless, power systems, games and web. Pick a card for the details.
 nav: true
 nav_order: 3
-display_categories: [project, research]
-horizontal: false
 ---
 
-<!-- pages/projects.md -->
-<div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
+<!-- Cards come from _data/featured_projects.yml, the short list from _data/more_repos.yml. The older write-ups in _projects/ are still published at their own URLs, just not listed. -->
+<p class="github-link">
+  <a class="button" href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github" aria-hidden="true"></i> github.com/{{ site.data.socials.github_username }}</a>
+</p>
+
+<div class="project-grid">
+  {% for project in site.data.featured_projects %}
+    {% include featured_project.liquid project=project %}
   {% endfor %}
-
-{% else %}
-
-<!-- Display projects without categories -->
-
-{% assign sorted_projects = site.projects | sort: "importance" %}
-
-  <!-- Generate cards for each project -->
-
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
 </div>
+
+<h2 class="more-title" data-reveal>More on GitHub</h2>
+<ul class="more-repos" data-reveal>
+  {% for item in site.data.more_repos %}
+    <li>
+      <a href="https://github.com/{{ item.repo }}" target="_blank" rel="noopener noreferrer">
+        <i class="ti ti-{{ item.icon }}" aria-hidden="true"></i>
+        <strong>{{ item.name }}</strong>
+        <span>{{ item.description }}</span>
+        <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

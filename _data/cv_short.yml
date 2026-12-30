@@ -1,0 +1,69 @@
+# The condensed CV on /cv/. The full version is the PDF (cv_pdf in _pages/cv.md).
+summary: Engineering student in machine learning and 5G wireless. I train neural networks and take them from simulation to real hardware.
+
+# First and last year drawn on the work timeline
+chart: { from: 2021, to: 2025 }
+
+# Work only, newest first. One cell is one month, and both end months count (Dec to Feb = 3 months).
+# Durations are worked out from `periods`; add another period for a role you went back to.
+work:
+  - title: Research Intern, 5G NR
+    place: The University of Sydney
+    periods:
+      - { start: 2023-12, end: 2024-02 }
+      - { start: 2024-12, end: 2025-02 }
+    detail: Designed and trained machine learning models for wireless channel optimisation, benchmarked on a standard 3GPP channel.
+  - title: R&D Intern
+    place: Audinate
+    periods:
+      - { start: 2023-12, end: 2024-02 }
+    detail: Prototyped cloud API workflows in GraphQL for Dante Director, a commercial platform for managing networked AV devices.
+  - title: Web Developer Intern
+    place: Caritech Software
+    periods:
+      - { start: 2021-07, end: 2021-08 }
+    detail: Front-end development, SQL database maintenance, and testing web applications in production.
+
+education:
+  - title: Master of Philosophy (Engineering)
+    place: The University of Sydney
+    dates: 2025 – present
+    detail: "Thesis on end-to-end learning for energy-efficient wireless, with a GAN channel surrogate and a neuromorphic receiver."
+  - title: Bachelor of Engineering (Software), First Class Honours
+    place: The University of Sydney
+    dates: 2021 – 2025
+    detail: Honours thesis on a GAN-based channel for 5G end-to-end learned systems.
+
+# What each project achieved, in one or two sentences. `skills` should reuse names from the skills list below.
+# Link: `project` opens that project's pop-up (its slug in featured_projects.yml), `page` is a page on this site, `url` is an outside link.
+highlights:
+  - title: 5G end-to-end learning
+    achieved: Matched the transmission efficiency of a known wireless channel using only a GAN-based surrogate of it. The whole link was learned, with neural networks replacing the traditional signal processing blocks.
+    skills: [Python, TensorFlow, Neural network design, Deep learning for signals]
+    project: 5g-e2e
+  - title: 5G testbed on Jetson
+    achieved: Got a complete 3GPP 5G stack running on embedded hardware with software-defined radios. Base station and device were both configured and tested, ready for hardware-in-the-loop experiments.
+    skills: [NVIDIA Jetson, Linux]
+    page: /blog/tag/oai/
+  - title: Serverless image captioning
+    achieved: Kept 75% of requests succeeding under a load test of 500 requests per second. The app scales itself across two availability zones, with a three-tier security model.
+    skills: [AWS, Serverless, Python, MySQL]
+    project: image-captioning
+  - title: AI research assistant
+    achieved: Made it possible to search and summarise more than 100 academic papers in one go, with caching to keep retrieval fast.
+    skills: [Java, Spring Boot, React, PostgreSQL, REST]
+    project: papermind
+  - title: Jira AI agent
+    achieved: Generated meeting notes straight from Jira data in under 3 seconds. Built during an Atlassian hackathon.
+    skills: [JavaScript, REST]
+    url: https://github.com/KimberlieFu/Rosas-Flamingo
+
+# level: signal strength from 1 to 5
+skills:
+  - { name: Programming, level: 5, label: Advanced, items: [Python, Java, C, JavaScript, TypeScript] }
+  - { name: Machine learning, level: 5, label: Advanced, items: [TensorFlow, TensorRT, Neural network design, Deep learning for signals] }
+  - { name: Cloud and DevOps, level: 3, label: Intermediate, items: [AWS, Serverless, CI/CD, Git] }
+  - { name: APIs and data, level: 3, label: Intermediate, items: [GraphQL, REST, Spring Boot, React, PostgreSQL, MySQL] }
+  - { name: Systems, level: 3, label: Intermediate, items: [Linux, NVIDIA Jetson, Raspberry Pi, Docker] }
+
+languages: English (fluent), Mandarin Chinese (native)

@@ -1,0 +1,4 @@
+# Smaller repos listed under the project cards on /projects/
+- { name: NineSong, repo: VivOwoH/NineSong, icon: device-gamepad-2, description: Personal 2D game project in Godot 4 }
+- { name: CampusEats, repo: VivOwoH/CampusEats, icon: tools-kitchen-2, description: Django web app }
+- { name: vm_RISKXVII, repo: VivOwoH/vm_RISKXVII, icon: cpu, description: "Virtual machine in C based on RISC-V, with heap banks" }

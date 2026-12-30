@@ -1,0 +1,53 @@
+{% assign project = include.project %}
+<!-- The link goes to GitHub if JS is off; otherwise signal.js opens the dialog below -->
+<a class="project-card" href="https://github.com/{{ project.repo }}" data-dialog="{{ project.slug }}" aria-haspopup="dialog" data-reveal>
+  <span class="reticle" aria-hidden="true"></span>
+  <div class="project-thumb">
+    <img src="{{ project.img | relative_url }}" alt="" width="800" height="450" loading="lazy">
+    <div class="project-cta" aria-hidden="true"><i class="ti ti-arrows-maximize"></i> Details</div>
+  </div>
+  <div class="project-body">
+    <h3><i class="ti ti-{{ project.icon | default: 'code' }}" aria-hidden="true"></i>{{ project.title }}</h3>
+    <p>{{ project.description }}</p>
+    {% include repo_stats.liquid project=project %}
+  </div>
+</a>
+
+<dialog class="project-dialog" id="{{ project.slug }}" aria-labelledby="{{ project.slug }}-title">
+  <button class="dialog-close" type="button" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <div class="dialog-scroll">
+    <div class="project-thumb">
+      <img src="{{ project.img | relative_url }}" alt="" width="800" height="450" loading="lazy">
+    </div>
+    <div class="dialog-body">
+      <h2 id="{{ project.slug }}-title"><i class="ti ti-{{ project.icon | default: 'code' }}" aria-hidden="true"></i>{{ project.title }}</h2>
+      {% include repo_stats.liquid project=project %}
+      <p class="dialog-overview">{{ project.overview }}</p>
+      <ul class="pads">
+        {% for point in project.points %}
+          <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+      <ul class="chips">
+        {% for tag in project.tags %}
+          <li>{{ tag }}</li>
+        {% endfor %}
+      </ul>
+      {% if project.stats.languages.size > 1 %}
+        <div class="languages">
+          <div class="languages-bar" aria-hidden="true">
+            {% for language in project.stats.languages %}<span style="flex-grow: {{ language[1] }}"></span>{% endfor %}
+          </div>
+          <ul>
+            {% for language in project.stats.languages %}
+              <li>{{ language[0] }} {{ language[1] }}%</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="dialog-foot">
+    <a class="button button-solid" href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github" aria-hidden="true"></i> View on GitHub</a>
+  </div>
+</dialog>

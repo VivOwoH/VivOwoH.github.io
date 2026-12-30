@@ -13,6 +13,13 @@
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
     {% endif %}
     {% include head.liquid %}
+    <script>
+      // Scroll reveals only hide content when JS is running; undo it if signal.js never loads.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        if (!window.signalReady) document.documentElement.classList.remove('js');
+      }, 4000);
+    </script>
   </head>
 
   <!-- Body -->
@@ -21,7 +28,7 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    <div class="{% if page.layout == 'about' %}home-main{% else %}container mt-5{% endif %}" role="main">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">

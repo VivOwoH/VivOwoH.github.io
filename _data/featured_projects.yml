@@ -1,0 +1,110 @@
+# Projects shown on the home page (first four) and on /projects/, in this order.
+# Clicking a card opens its details in a pop-up on the same page.
+#
+# slug         used in the pop-up's link, e.g. /projects/#asteroids
+# img          thumbnail; put your own in assets/img/featured/ and change the path (16:9 works best)
+# icon         any Tabler icon name (https://tabler.io/icons) without the "ti-" prefix
+# description  one or two lines on the card
+# overview, points   the pop-up text
+# stats        fallback only: stars, forks and last update are refreshed live from GitHub
+
+- title: 5G End-to-End Learning
+  slug: 5g-e2e
+  repo: VivOwoH/5G-E2E-RA-contra-cWGAN-DeepRx
+  img: assets/img/featured/5g-e2e.svg
+  icon: antenna-bars-5
+  description: A contrastive conditional WGAN stands in for the wireless channel, so a neural transmitter and receiver can be trained together.
+  tags: [5G NR, PyTorch, Sionna, GAN]
+  overview: >
+    Training a transmitter and receiver as one neural network needs a channel you can backpropagate through, and a real
+    channel is unknown. This project trains a GAN to imitate the channel, and looks at how to make it actually respond to
+    channel conditions instead of ignoring them.
+  points:
+    - Compares three channel surrogates, RA-GAN from the literature, a residual Wasserstein version, and that version with a contrastive loss.
+    - Extends the contrastive loss from discrete class labels to continuous, high-dimensional conditions such as the channel estimate.
+    - Tests each surrogate by training a receiver on its output, then running that receiver on the real channel.
+    - Uses a 5G NR-like OFDM grid with a DeepRx receiver, over AWGN, Rayleigh and 3GPP TDL channels.
+  stats: { stars: 0, forks: 0, updated: 2026-12-04, languages: { Jupyter Notebook: 100 } }
+
+- title: Volt-Var Control
+  slug: volt-var-control
+  repo: VivOwoH/VVC-active-generation
+  img: assets/img/featured/vvc.svg
+  icon: bolt
+  description: Keeps voltage steady on a power network with a lot of solar, by coordinating fast and slow devices.
+  tags: [Power systems, Optimisation, MATLAB]
+  overview: >
+    Solar output changes faster than traditional grid equipment can react, which pushes voltage out of range. This project
+    models the problem on the IEEE 33-bus distribution network and solves it as a mixed-integer second-order cone program.
+  points:
+    - Part one plans a day ahead with tap changers and capacitor banks, across three load and solar cases.
+    - Part two adds three control levels, with inverters and SVCs every 30 seconds, coordination every 5 minutes, and tap changers and capacitors every hour.
+    - Solar integration cut the reactive power needed from capacitor banks by 60%.
+    - Voltage regulation improved within the 0.95–1.05 p.u. band under high solar penetration.
+  stats: { stars: 1, forks: 0, updated: 2025-09-16, languages: { MATLAB: 100 } }
+
+- title: Asteroids
+  slug: asteroids
+  repo: VivOwoH/Asteroids
+  img: assets/img/featured/asteroids.svg
+  icon: device-gamepad-2
+  description: A take on the arcade classic built in Godot, where everything you do burns fuel.
+  tags: [Game dev, Godot, GDScript]
+  overview: >
+    A prototype made to practise Godot. You fly, dodge and shoot as usual, but thrust and weapons all draw from one fuel
+    tank, and the run ends when it is empty.
+  points:
+    - Two weapons, single bullets and a laser beam that drains fuel for as long as you hold it.
+    - Crashing into an asteroid costs 100 points, and your high score is saved between runs.
+    - Screen shake, particles and sound on every hit.
+    - Asteroids respawn as you clear them, and objects that leave the screen wrap around to the other side.
+  stats: { stars: 1, forks: 1, updated: 2022-09-01, languages: { GDScript: 100 } }
+
+- title: Smart Interior Assistant
+  slug: smart-interior
+  repo: VivOwoH/Smart-Interior-Assistant
+  img: assets/img/featured/smart-interior.svg
+  icon: home-signal
+  description: A Raspberry Pi senses the room, and a web app turns the readings and your prompt into AI-generated interior designs.
+  tags: [IoT, Raspberry Pi, TypeScript]
+  overview: >
+    A Raspberry Pi with sensors and a camera sits in the room and reports to the cloud. The web app shows the room's
+    current state, suggests prompts to match, and generates an image of what the room could look like.
+  points:
+    - Sends distance, light and temperature readings to ThingSpeak every 10 seconds.
+    - Takes a photo on request, triggered over MQTT through Adafruit IO.
+    - An Express server in TypeScript collects the data and calls Stable Diffusion on Replicate.
+  stats: { stars: 0, forks: 0, updated: 2024-05-25, languages: { HTML: 43, Python: 38, TypeScript: 19 } }
+
+- title: PaperMind
+  slug: papermind
+  repo: VivOwoH/PaperMind-AI-Research-Assistant
+  img: assets/img/featured/papermind.svg
+  icon: affiliate
+  description: Search a research topic and explore the papers as a graph, linked by citations or by whether they agree.
+  tags: [Spring Boot, React, PostgreSQL, AI]
+  overview: >
+    A research assistant built by a team of four. Search for a topic or an opinion, and see the related papers as a list or
+    an interactive graph, with a plain-language summary of each one.
+  points:
+    - The citation graph links papers that cite each other, using the Semantic Scholar API.
+    - The opinion graph sorts papers by whether they support or oppose your statement.
+    - AI summaries cut the jargon, and can be edited and saved to Google Drive as a Word document.
+    - Results can be filtered by year, author and type.
+  stats: { stars: 0, forks: 0, updated: 2025-03-06, languages: { Java: 70, JavaScript: 27, CSS: 2, HTML: 1 } }
+
+- title: Serverless Image Captioning
+  slug: image-captioning
+  repo: VivOwoH/AWS-Serverless-ImageCap
+  img: assets/img/featured/aws-imagecap.svg
+  icon: cloud
+  description: Upload an image, and AWS Lambda functions write its caption and make its thumbnail.
+  tags: [AWS, Lambda, Flask, MySQL]
+  overview: >
+    A cloud web app where the slow work happens outside the web server. Each upload triggers two functions at once, one that
+    asks Gemini for a caption and one that makes a thumbnail, and the gallery shows both when they are ready.
+  points:
+    - An S3 upload event goes through SNS, which fans it out to both Lambda functions.
+    - The Flask servers scale automatically at 70% CPU, behind a load balancer across two availability zones.
+    - The web tier, functions and database sit in private subnets, each with its own security group.
+  stats: { stars: 0, forks: 0, updated: 2025-09-19, languages: { Shell: 100 } }

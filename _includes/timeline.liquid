@@ -1,0 +1,11 @@
+<ol class="timeline" data-reveal>
+  {% for item in include.items %}
+    <li>
+      <div class="timeline-main">
+        <strong>{{ item.title }}</strong>
+        <span>{{ item.place }}</span>
+      </div>
+      <span class="timeline-date">{{ item.dates }}</span>
+    </li>
+  {% endfor %}
+</ol>
