@@ -18,17 +18,10 @@ ninja.data = [{
           },
         },{id: "nav-projects",
           title: "Projects",
-          description: "A collection of projects that aren&#39;t repo-ready — yet (or ever, for various reasons).",
+          description: "Wireless, power systems, games and web. Pick a card for the details.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
-          },
-        },{id: "nav-repo",
-          title: "Repo",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/repositories/";
           },
         },{id: "nav-cv",
           title: "CV",
@@ -86,27 +79,55 @@ ninja.data = [{
             },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
           title: 'A simple inline announcement with Markdown emoji! :sparkles: :smile:',
           description: "",
-          section: "News",},{id: "projects-end-to-end-wireless-communication-with-channel-surrogate",
-          title: 'End-to-End Wireless Communication with Channel Surrogate',
-          description: "Neural network-based communication system using CWGAN for differentiable channel modeling",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/5g_project/";
-            },},{id: "projects-concussion-action-plan-app",
-          title: 'Concussion Action Plan App',
-          description: "Cross-platform mobile healthcare app with offline-first architecture",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/concussion_project/";
-            },},{id: "projects-networked-device-management-w-digital-twin",
-          title: 'Networked Device Management w/ Digital Twin',
-          description: "Digital twin system for offline device management in distributed networks",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/dante_project/";
-            },},{id: "projects-alcohol-storage-furniture-design",
-          title: 'Alcohol Storage Furniture Design',
-          description: "Design Technology project featuring CAD modeling, iterative design, and physical prototyping",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/dt_project/";
-            },},{
+          section: "News",},{
+      id: "project-5g-end-to-end-learning",
+      title: "5G End-to-End Learning",
+      description: "A contrastive conditional WGAN stands in for the wireless channel, so a neural transmitter and receiver can be trained together.",
+      section: "Projects",
+      handler: () => {
+        window.location.href = "/projects/#5g-e2e";
+      },
+    },{
+      id: "project-volt-var-control",
+      title: "Volt-Var Control",
+      description: "Keeps voltage steady on a power network with a lot of solar, by coordinating fast and slow devices.",
+      section: "Projects",
+      handler: () => {
+        window.location.href = "/projects/#volt-var-control";
+      },
+    },{
+      id: "project-asteroids",
+      title: "Asteroids",
+      description: "A take on the arcade classic built in Godot, where everything you do burns fuel.",
+      section: "Projects",
+      handler: () => {
+        window.location.href = "/projects/#asteroids";
+      },
+    },{
+      id: "project-smart-interior-assistant",
+      title: "Smart Interior Assistant",
+      description: "A Raspberry Pi senses the room, and a web app turns the readings and your prompt into AI-generated interior designs.",
+      section: "Projects",
+      handler: () => {
+        window.location.href = "/projects/#smart-interior";
+      },
+    },{
+      id: "project-papermind",
+      title: "PaperMind",
+      description: "Search a research topic and explore the papers as a graph, linked by citations or by whether they agree.",
+      section: "Projects",
+      handler: () => {
+        window.location.href = "/projects/#papermind";
+      },
+    },{
+      id: "project-serverless-image-captioning",
+      title: "Serverless Image Captioning",
+      description: "Upload an image, and AWS Lambda functions write its caption and make its thumbnail.",
+      section: "Projects",
+      handler: () => {
+        window.location.href = "/projects/#image-captioning";
+      },
+    },{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
